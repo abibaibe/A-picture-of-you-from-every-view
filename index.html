@@ -117,7 +117,53 @@ footer {
     color: #F3EBDD;
 }
 
-    
+  
+.book-section {
+    background: #F3EBDD;
+    margin: 65px 0;
+    padding: 65px 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px #00000033;
+}
+
+.book-section::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #B58A62;
+    pointer-events: none;
+}
+
+.section-label {
+    color: #788FA3;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.book-section h2 {
+    color: #35434B;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.book-section p {
+    color: #35434B;
+    font-size: 17px;
+    line-height: 2;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.book-section h3 {
+    color: #B58A62;
+    font-size: 21px;
+    font-style: italic;
+    margin-top: 30px;
+    font-weight: normal;
+}
+  
 
 </style>
 
@@ -147,7 +193,41 @@ footer {
 
         <p>Made with love, by your favourite people.</p>
         <a href="#opening-note" class="open-book">OPEN THE BOOK →</a>
-    </section>
+  
+</section>
+
+<!-- OPENING NOTE -->
+
+<section class="book-section" id="opening-note">
+
+    <div class="section-label">A NOTE BEFORE YOU BEGIN</div>
+
+    <h2>Before Anything Else</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+        Dear [His Name],
+        <br><br>
+        Some people leave little pieces of themselves
+        in the lives of everyone they meet.
+
+        This book is our way of showing you just
+        how many pieces of you we carry.
+
+        Six people, six perspectives, and countless
+        memories, all coming together for you.
+        <br><br>
+        We hope these pages remind you of how
+        appreciated, valued and loved you are.
+        <br><br>
+        Happy Birthday!
+    </p>
+
+    <h3>With love, from all of us.</h3>
+
+</section>
+
 </main>
 
 <footer>
