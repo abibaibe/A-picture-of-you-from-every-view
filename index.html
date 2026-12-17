@@ -8,60 +8,97 @@
 
 <style>
     
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    background: #343B3A;
-    color: #F0E1B8;
+    background: #35434B;
+    color: #35434B;
     font-family: Georgia, serif;
 }
 
 header {
-    background: #512334;
-    color: #F0E1B8;
-    padding: 30px 20px;
+    background: #35434B;
+    color: #F3EBDD;
+    padding: 35px 20px;
     text-align: center;
-    border-bottom: 3px solid #356B68;
+    border-bottom: 2px solid #B58A62;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 4px;
 }
 
 header p {
-    color: #D1C5A8;
+    margin-top: 12px;
+    font-style: italic;
+    color: #B9C6CE;
+}
+
+main {
+    max-width: 1000px;
+    margin: 55px auto;
+    padding: 25px;
 }
 
 .cover {
-    background: #F0E1B8;
-    border: 5px double #B58A45;
-    padding: 80px 30px;
+    background: #F3EBDD;
+    padding: 18px;
     text-align: center;
-    box-shadow: 0 15px 35px #00000066;
-    outline: 1px solid #356B68;
-    outline-offset: -14px;
+    box-shadow: 0 15px 35px #00000055;
+    position: relative;
+}
+
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #B58A62;
+    pointer-events: none;
+}
+
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    border: 1px solid #788FA3;
+    pointer-events: none;
 }
 
 .cover h2 {
-    color: #512334;
+    color: #35434B;
     font-size: 46px;
     line-height: 1.4;
     margin: 30px 0;
 }
 
 .cover p {
-    color: #713B35;
     font-size: 18px;
     line-height: 1.9;
+    color: #35434B;
 }
 
 .gold-line {
-    background: #356B68;
+    width: 100px;
+    height: 2px;
+    background: #B58A62;
+    margin: 28px auto;
 }
 
 footer {
-    background: #512334;
-    color: #F0E1B8;
+    background: #35434B;
+    color: #F3EBDD;
     text-align: center;
     padding: 30px;
     margin-top: 65px;
-    border-top: 3px solid #B58A45;
+    border-top: 2px solid #B58A62;
 }
 
+    
 
 </style>
 
