@@ -267,8 +267,7 @@ header{width:min(1100px,100%);text-align:center;color:var(--ivory);padding:22px 
 
         <br><br>
 
-        With everything that you’ve received today, I hope you feel loved, because you are. I will always be at the front row cheering you on so LOUD cause 
-        i know your going to achieve everything you've dreamed of and I cant wait.
+        With everything that you’ve received today, I hope you feel loved, because you are.
 
         <br><br>
 
@@ -380,34 +379,40 @@ header{width:min(1100px,100%);text-align:center;color:var(--ivory);padding:22px 
   active=makePage();pages.push(active);reader.appendChild(active.wrap);return active;
  }
  function addParagraphs(paragraphs,heading,continuationLabel){
-  let first=true;active=null;
-  for(const raw of paragraphs){
-   const text=raw.replace(/\s+/g,' ').trim();if(!text)continue;
-   if(!active) {pushPage();setHeading(active,heading,false);}
-   let para=document.createElement('p');para.textContent=text;active.copy.appendChild(para);
-   if(!pageFits(active)){
-    active.copy.removeChild(para);
-    if(active.copy.childNodes.length===0){
-      // Extremely long single paragraph: split it by words without dropping any text.
-      const words=text.split(' ');let chunk='';
-      for(const word of words){const trial=chunk?chunk+' '+word:word;para=document.createElement('p');para.textContent=trial;active.copy.appendChild(para);
-       if(!pageFits(active)){active.copy.removeChild(para);if(chunk){active=makePage();pages.push(active);reader.appendChild(active.wrap);setHeading(active,[],continuationLabel);para=document.createElement('p');para.textContent=word;active.copy.appendChild(para);chunk=word;}else{active.copy.appendChild(para);chunk=trial;}}
-       else chunk=trial;
-      }
-    } else {
-      active=makePage();pages.push(active);reader.appendChild(active.wrap);setHeading(active,[],continuationLabel);
-      para=document.createElement('p');para.textContent=text;active.copy.appendChild(para);
-      if(!pageFits(active)){
-       active.copy.removeChild(para);const words=text.split(' ');let chunk='';
-       for(const word of words){const trial=chunk?chunk+' '+word:word;para=document.createElement('p');para.textContent=trial;active.copy.appendChild(para);
-        if(!pageFits(active)&&chunk){active.copy.removeChild(para);active=makePage();pages.push(active);reader.appendChild(active.wrap);setHeading(active,[],continuationLabel);para=document.createElement('p');para.textContent=word;active.copy.appendChild(para);chunk=word;}else chunk=trial;
-       }
-      }
+   let active=null;
+   function beginPage(first){
+    active=makePage();
+    pages.push(active);
+    reader.appendChild(active.wrap);
+    if(first) setHeading(active,heading,false);
+    else setHeading(active,[],continuationLabel);
+   }
+   beginPage(true);
+
+   for(const raw of paragraphs){
+    const text=raw.replace(/\s+/g,' ').trim();
+    if(!text) continue;
+
+    let para=document.createElement('p');
+    active.copy.appendChild(para);
+
+    for(const word of text.split(' ')){
+     const previous=para.textContent;
+     para.textContent=previous ? previous+' '+word : word;
+
+     if(!pageFits(active)){
+      para.textContent=previous;
+      if(!previous) para.remove();
+
+      beginPage(false);
+      para=document.createElement('p');
+      active.copy.appendChild(para);
+      para.textContent=word;
+     }
     }
    }
   }
- }
- const sections=[...source.querySelectorAll(':scope > section')];
+  const sections=[...source.querySelectorAll(':scope > section')];
  sections.forEach((section,index)=>{
   const isCover=section.classList.contains('cover');
   if(isCover){const p=makePage('cover');pages.push(p);reader.appendChild(p.wrap);const old=section;
