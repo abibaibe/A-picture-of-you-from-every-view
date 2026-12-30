@@ -13,6 +13,22 @@ header{width:min(1100px,100%);text-align:center;color:var(--ivory);padding:22px 
 .page:before{content:"";position:absolute;inset:14px;border:1px solid #b58a624d;pointer-events:none}.page-topline{height:2px;width:58px;background:var(--gold);margin:0 auto 25px}.page-kicker,.chapter-number,.section-label{font:11px/1.5 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);text-align:center;margin:0 0 12px}.page h2{font-size:clamp(25px,3.4vw,39px);line-height:1.18;font-weight:normal;text-align:center;color:var(--blue);margin:0 0 12px}.page h3{font-size:15px;font-weight:normal;font-style:italic;text-align:center;color:#7d6652;margin:0 0 20px}.gold-line{width:54px;height:1px;background:var(--gold);margin:0 auto 24px}.page-copy{font-size:clamp(15px,1.65vw,18px);line-height:1.75;white-space:normal;overflow-wrap:anywhere;color:#39464a;flex:1;min-height:0}.page-copy p{margin:0 0 1.05em}.page-copy p:last-child{margin-bottom:0}.page-number{position:absolute;bottom:25px;left:0;right:0;text-align:center;color:#9a8067;font:10px Arial,sans-serif;letter-spacing:.2em}.page-footer{margin-top:20px;text-align:center;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.18em}.cover-page{justify-content:center;text-align:center}.cover-page .page-copy{flex:0}.cover-page .cover-kicker{font:11px Arial,sans-serif;letter-spacing:.24em;color:var(--teal);margin-bottom:22px}.cover-page h2{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:18px 0 25px}.cover-page .cover-sub{font-size:19px;line-height:1.8;color:#697a7e;margin:0 0 24px}.cover-page .cover-credit{font-style:italic;color:#80684f;margin:18px 0 36px}.open-book{display:inline-block;text-decoration:none;color:var(--ivory);background:var(--blue);padding:13px 22px;font:11px Arial,sans-serif;letter-spacing:.18em}.controls{display:flex;align-items:center;justify-content:center;gap:20px;color:var(--ivory);font:12px Arial,sans-serif;letter-spacing:.1em}.controls button{border:1px solid #b9c6ce88;background:transparent;color:var(--ivory);padding:11px 18px;font:11px Arial,sans-serif;letter-spacing:.14em;cursor:pointer}.controls button:disabled{opacity:.35;cursor:default}#page-count{min-width:90px;text-align:center;color:var(--pale)}.source-content{display:none!important}
 @media(max-width:600px){body{padding:0 10px 16px}header{padding:14px 0 12px}.page{height:calc(100svh - 165px);min-height:500px;padding:30px 25px 48px}.page:before{inset:9px}.page-copy{font-size:15px;line-height:1.65}.controls{gap:10px}.controls button{padding:10px 12px;font-size:10px}}
 @media(max-height:700px) and (min-width:601px){.page{height:calc(100svh - 150px);min-height:500px;padding-top:28px;padding-bottom:45px}.page-copy{font-size:15px;line-height:1.58}}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+.final-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    line-height: 1.6;
+    text-align: center;
+    color: #35434B;
+}
+
+.final-end {
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    text-align: center;
+    color: #B58A62;
+}
 </style>
 </head>
 <body>
@@ -338,8 +354,7 @@ header{width:min(1100px,100%);text-align:center;color:var(--ivory);padding:22px 
 <section class="chapter">
     <div class="chapter-number">CHAPTER SEVEN</div>
 
-    <h2>A Little Birthday Love</h2>
-
+   
     <h3>By Marie</h3>
 
     <div class="gold-line"></div>
@@ -352,39 +367,24 @@ header{width:min(1100px,100%);text-align:center;color:var(--ivory);padding:22px 
 
     <div class="chapter-end">✦ END OF CHAPTER SEVEN ✦</div>
 </section>
+ <section class="book-section">
 
-<!-- FINAL PAGE -->
+    <div class="section-label">A NEW CHAPTER BEGINS</div>
 
-<section class="chapter">
+    <div class="gold-line"></div>
 
-    <div class="chapter-number">A NEW CHAPTER BEGINS</div>
+    <p class="final-message">
+        So here's to 22.
+        <br><br>
+        Bigger, brighter and better.
+    </p>
 
-    <div class="chapter-message" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:100%;">
+    <p class="final-end">
+        The End. ❤️
+    </p>
 
-        <h2 style="font-size:42px; line-height:1.4;">
-            So here's to 22.
-        </h2>
-
-        <div class="gold-line"></div>
-
-        <h2 style="font-size:34px; line-height:1.5;">
-            Bigger, brighter and better.
-        </h2>
-
-        <p style="margin-top:55px; font-style:italic; color:#B58A62;">
-            The End. ❤️
-        </p>
-
-    </div>
-
-</section>
-
-
-
-
-    
-
-
+</section> 
+ 
 </main>
 
 <footer>
